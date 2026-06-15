@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Untuk Qya ❤️</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #89cff0, #ffd6e7);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      .container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        flex-direction: column;
+        padding: 20px;
+      }
+
+      .envelope {
+        width: 220px;
+        height: 150px;
+        background: #ff6b81;
+        position: relative;
+        cursor: pointer;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        transition: 0.5s;
+      }
+
+      .envelope:hover {
+        transform: scale(1.05);
+      }
+
+      .envelope::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 0;
+        height: 0;
+        border-left: 110px solid transparent;
+        border-right: 110px solid transparent;
+        border-top: 80px solid #ff8fa3;
+      }
+
+      .open-text {
+        margin-top: 25px;
+        color: white;
+        font-size: 20px;
+        text-align: center;
+        font-weight: bold;
+      }
+
+      .letter {
+        display: none;
+        max-width: 700px;
+        background: white;
+        padding: 30px;
+        border-radius: 25px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        animation: fadeIn 1s ease;
+      }
+
+      h1 {
+        text-align: center;
+        color: #ff5c8a;
+        margin-bottom: 20px;
+      }
+
+      .message {
+        line-height: 1.9;
+        color: #444;
+        font-size: 18px;
+        white-space: pre-line;
+      }
+
+      .signature {
+        margin-top: 30px;
+        text-align: right;
+        color: #ff5c8a;
+        font-weight: bold;
+      }
+
+      .gallery {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin: 25px 0;
+      }
+
+      .gallery img {
+        width: 180px;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 20px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        transition: 0.4s;
+      }
+
+      .gallery img:hover {
+        transform: scale(1.08);
+      }
+
+      .heart {
+        position: fixed;
+        color: red;
+        font-size: 25px;
+        animation: fall linear forwards;
+        pointer-events: none;
+      }
+
+      @keyframes fall {
+        from {
+          transform: translateY(-100px);
+          opacity: 1;
+        }
+        to {
+          transform: translateY(110vh);
+          opacity: 0;
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .footer {
+        text-align: center;
+        margin-top: 20px;
+        color: #888;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div id="start">
+        <div class="envelope" onclick="openLetter()"></div>
+        <div class="open-text">📩 Klik untuk membuka surat spesial</div>
+      </div>
+
+      <div class="letter" id="letter">
+        <h1>Untuk Qya ❤️</h1>
+
+        <div class="gallery">
+          <!-- Ganti foto di bawah -->
+          <img src="foto2.jpeg" />
+          <img src="foto1.jpeg" />
+          <img src="foto3.jpeg" />
+        </div>
+
+        <div class="message" id="typedText"></div>
+
+        <div class="signature">— Gilang 🌷</div>
+
+        <div class="footer">
+          Terima kasih sudah menjadi bagian dari cerita yang indah ✨
+        </div>
+      </div>
+    </div>
+
+    <!-- Ganti dengan musik yang kamu suka -->
+    <audio id="music" loop>
+      <source src="musik-lucu.mp3" type="audio/mpeg" />
+    </audio>
+
+    <script>
+      const text = `Terima kasih ya, Qya, karena sudah mau berteman denganku.
+
+Mungkin buatmu itu hal yang sederhana, tapi bagiku itu berarti lebih dari yang kamu bayangkan.
+
+Aku tidak pernah berharap terlalu banyak darimu. Bahkan sejak awal, bisa mengenalmu dan menjadi temanmu saja sudah membuatku bahagia.
+
+Aku bersyukur karena di antara begitu banyak orang, aku diberi kesempatan untuk mengenal seseorang sebaik dan seunik kamu.
+
+Setiap obrolan, candaan, dan momen kecil yang pernah ada selalu menjadi kenangan yang berharga untukku.
+
+Kalau boleh jujur, aku sering merasa beruntung karena bisa berada di dekatmu, meskipun hanya sebagai teman.
+
+Dan kalau suatu saat persahabatan ini tetap menjadi satu-satunya hal yang bisa aku miliki darimu, aku tetap akan menghargainya dengan sepenuh hati.
+
+Terima kasih karena sudah hadir dalam sebagian cerita hidupku.
+
+Terima kasih karena sudah menjadi Qya yang aku kenal.
+
+Semoga kamu selalu bahagia, selalu sehat, dan selalu dikelilingi oleh hal-hal baik yang kamu pantas dapatkan.
+
+Dan jangan pernah lupa, ada seseorang yang sangat bersyukur karena pernah mengenalmu. ❤️`;
+
+      function openLetter() {
+        document.getElementById("start").style.display = "none";
+        document.getElementById("letter").style.display = "block";
+
+        document.getElementById("music").play();
+
+        createHearts();
+
+        let i = 0;
+        let speed = 35;
+
+        function typing() {
+          if (i < text.length) {
+            document.getElementById("typedText").innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typing, speed);
+          }
+        }
+
+        typing();
+      }
+
+      function createHearts() {
+        setInterval(() => {
+          const heart = document.createElement("div");
+
+          heart.classList.add("heart");
+          heart.innerHTML = ["❤️", "💖", "💕", "💗", "💞"][
+            Math.floor(Math.random() * 5)
+          ];
+
+          heart.style.left = Math.random() * 100 + "vw";
+          heart.style.fontSize = 20 + Math.random() * 20 + "px";
+
+          let duration = 3 + Math.random() * 4;
+          heart.style.animationDuration = duration + "s";
+
+          document.body.appendChild(heart);
+
+          setTimeout(() => {
+            heart.remove();
+          }, duration * 1000);
+        }, 250);
+      }
+    </script>
+  </body>
+</html>
